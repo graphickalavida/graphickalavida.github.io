@@ -259,7 +259,7 @@ projects:()=>{const L=P.filter(p=>F==='all'||p.cat===F);
 project:(id,n)=>{const p=P.find(x=>x.id===id);if(!p)return PG.projects();n=n||0;
  const oth=P.filter(x=>x.id!==id&&x.cat===p.cat).concat(P.filter(x=>x.id!==id&&x.cat!==p.cat)).slice(0,2);
  return `<div class="pg"><h1>${p.title}</h1>
- <div class="btns"><a class="btn" href="#/projects">${"<svg class=\"ci\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M15 6l-6 6 6 6\"/></svg>"} All projects</a><a class="btn b" data-ext="1" href="https://mail.google.com/mail/?view=cm&fs=1&to=${MAIL}&su=About%20${encodeURIComponent(p.title)}">Discuss ${AS}</a></div>
+ <div class="btns"><a class="btn" href="#/projects">${"<svg class=\"ci\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M15 6l-6 6 6 6\"/></svg>"} All projects</a></div>
  <div class="dt"><div><div class="hero" style="--bgc:${p.bg}"><img id="mi" src="${p.imgs[n]}" alt="${p.title}">${p.imgs.length>1?`<div class="gal">${p.imgs.map((x,i)=>`<img class="${i===n?'on':''}" src="${x}" onclick="sw('${id}',${i})">`).join('')}</div>`:''}</div>
   <div class="box"><div>Category: ${p.label}</div>${p.year?`<div>Year: ${p.year}</div>`:''}${p.tools.length?`<div>Tools: ${p.tools.join(', ')}</div>`:''}</div>
   <div class="box"><h2>About this work</h2><p>${p.desc}</p><h4>Focus</h4><div class="chips">${p.tags.map(t=>'<span>'+t+'</span>').join('')}</div><h4>Colours</h4><div class="sw">${p.colors.map(c=>'<div><i style="background:'+c[0]+'"></i>'+c[1]+'</div>').join('')}</div></div></div>
